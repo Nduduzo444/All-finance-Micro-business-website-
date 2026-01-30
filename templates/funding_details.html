@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ funding.funding_name }} - Funding Details</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .funding-section {
+            margin-bottom: 25px;
+        }
+
+        .funding-section h4 {
+            color: #27ae60;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 6px;
+        }
+
+        .funding-section p {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #34495e;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #219150;
+        }
+
+        .btn-secondary {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1a252f;
+        }
+
+        .highlight {
+            background: #ecfdf5;
+            border-left: 4px solid #27ae60;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{{ funding.funding_name }}</h2>
+
+        <!-- General Information -->
+        <div class="funding-section">
+            <h4>General Information</h4>
+            <p><strong>Funding Type:</strong> {{ funding.funding_type }}</p>
+            <p><strong>Amount:</strong> R{{ funding.amount }}</p>
+            <p><strong>Status:</strong> {{ funding.status }}</p>
+            <p><strong>Region:</strong> {{ funding.region }}</p>
+            <p><strong>Category:</strong> {{ funding.catagory }}</p>
+            <p><strong>Date Posted:</strong> {{ funding.date_posted.strftime('%Y-%m-%d') }}</p>
+            <p><strong>Closing Date:</strong> {{ funding.closing_date.strftime('%Y-%m-%d') }}</p>
+        </div>
+
+        <!-- Description -->
+        <div class="funding-section">
+            <h4>Description</h4>
+            <div class="highlight">
+                {{ funding.funding_description | replace('\n', '<br>') | safe }}
+            </div>
+        </div>
+
+        <!-- Extra Details -->
+        <!-- <div class="funding-section">
+            <h4>Extra Details</h4>
+            <p><strong>Company Description:</strong> {{ funding.company_description }}</p>
+            <p><strong>Eligibility:</strong> {{ funding.eligibility }}</p>
+            <p><strong>Documents Needed:</strong> {{ funding.documents_needed }}</p>
+            <p><strong>Disbursement:</strong> {{ funding.disbursement }}</p>
+            <p><strong>Reporting Obligations:</strong> {{ funding.reporting }}</p>
+        </div> -->
+
+        <!-- Buttons -->
+        <div class="btn-container">
+            <a href="{{ url_for('apply_funding', funding_id=funding.id) }}" class="btn btn-primary">Apply Now</a>
+            <a href="{{ url_for('funding_opportunities') }}" class="btn btn-secondary">Back to Opportunities</a>
+        </div>
+    </div>
+</body>
+</html>

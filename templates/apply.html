@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for {{ funding.funding_name }}</title>
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Apply for {{ funding.funding_name }}</h2>
+        <p>Please upload the required documents:</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="document">Upload Documents</label>
+                <input type="file" name="document" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success">Submit Application</button>
+        </form>
+
+        <a href="{{ url_for('funding_details', funding_id=funding.id) }}" class="btn btn-secondary mt-2">⬅ Back</a>
+    </div>
+</body>
+</html>

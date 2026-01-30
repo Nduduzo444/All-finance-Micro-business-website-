@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro-Business Funding Platform</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#f39c12',
+            secondary: '#3498db',
+          },
+        },
+      },
+    }
+  </script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+  <!-- Header -->
+  <header class="bg-gray-800 text-white fixed top-0 w-full z-50 shadow">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <div class="text-lg font-bold">
+        <a href="{{ url_for('home') }}">All FINANCE</a>
+      </div>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="{{ url_for('home') }}" class="hover:text-primary">Home</a></li>
+        </ul>
+      </nav>
+      <div>
+        <a href="{{ url_for('login') }}" class="bg-primary text-white px-4 py-2 rounded hover:bg-yellow-600 mr-2">Login</a>
+        <a href="{{ url_for('signup') }}" class="bg-primary text-white px-4 py-2 rounded hover:bg-yellow-600">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-cover bg-center mt-20" style="background-image: url('{{ url_for('static', filename='images/hero-bg.jpg') }}');">
+    <div class="max-w-4xl mx-auto text-center py-24 px-4">
+      <h1 class="text-4xl font-bold mb-4">Empowering Micro-Businesses with Funding & Support!</h1>
+      <p class="text-lg mb-6">Connecting small businesses with sponsors to fuel growth and success.</p>
+      <div>
+        <a href="{{ url_for('signup') }}" class="bg-primary text-white px-6 py-3 rounded hover:bg-yellow-600 mr-4">Become a Sponsor</a>
+        <a href="{{ url_for('funding_opportunities') }}" class="bg-secondary text-white px-6 py-3 rounded hover:bg-blue-700">Apply for Funding</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission, Description, Purpose, Goals -->
+  <section class="py-16 bg-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-6">Our Mission</h2>
+      <p class="text-lg mb-4">To empower micro-businesses through accessible funding opportunities and meaningful partnerships with sponsors.</p>
+      <h3 class="text-2xl font-semibold mt-8 mb-2">Purpose</h3>
+      <p class="mb-4">To bridge the gap between sponsors and small businesses in need of financial and developmental support.</p>
+      <h3 class="text-2xl font-semibold mt-8 mb-2">Goals</h3>
+      <ul class="list-disc text-left max-w-2xl mx-auto">
+        <li class="mb-2">Provide financial access to entrepreneurs.</li>
+        <li class="mb-2">Promote inclusive growth for micro-businesses.</li>
+        <li class="mb-2">Facilitate mentorship and skill-building.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sponsor & Entrepreneur Roles -->
+  <section class="py-12 bg-gray-100">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+        <h3 class="text-2xl font-bold mb-4 text-primary">Sponsor</h3>
+        <p class="mb-4">Sponsors are individuals or organizations who provide funding or mentorship to entrepreneurs. They’re expected to:</p>
+        <ul class="list-disc list-inside">
+          <li>Provide accurate sponsorship details</li>
+          <li>Commit to the agreed funding process</li>
+          <li>Encourage and mentor entrepreneurs</li>
+        </ul>
+      </div>
+      <div class="bg-white p-6 rounded shadow hover:shadow-lg transition">
+        <h3 class="text-2xl font-bold mb-4 text-secondary">Entrepreneur</h3>
+        <p class="mb-4">Entrepreneurs are micro-business owners seeking funding or support. They are expected to:</p>
+        <ul class="list-disc list-inside">
+          <li>Provide valid and clear application info</li>
+          <li>Actively engage with the platform</li>
+          <li>Work towards sustainable growth</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Tips Section -->
+  <section class="py-16 bg-white text-center">
+    <h2 class="text-3xl font-bold mb-6">Need Tips on Growing Your Business?</h2>
+    <p class="mb-6 text-lg">We provide valuable insights and strategies to help your micro-business grow, thrive, and succeed in competitive markets.</p>
+    <a href="{{ url_for('grow_business') }}" class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700">Read Our Business Growth Guide</a>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="bg-gray-100 py-16">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-3xl font-bold mb-8">What Our Users Say</h2>
+      <div class="bg-white p-6 rounded shadow mb-6">
+        <p class="italic">"Thanks to this platform, I received a grant that helped launch my dream bakery!"</p>
+        <p class="font-semibold mt-4">— A. Khumalo, Entrepreneur</p>
+      </div>
+      <div class="bg-white p-6 rounded shadow">
+        <p class="italic">"Sponsoring through this site has been a fulfilling experience—impacting real lives."</p>
+        <p class="font-semibold mt-4">— T. Naidoo, Sponsor</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section class="py-16 bg-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-6">Latest News</h2>
+      <p class="mb-4">Check out our latest funding rounds, platform updates, and success stories.</p>
+      <a href="#" class="text-blue-600 hover:underline">Visit our Newsroom</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="mb-4">&copy; 2025 Micro-Business Funding Platform. All rights reserved.</p>
+      <ul class="flex justify-center space-x-6 mb-4">
+        <li><a href="{{ url_for('about') }}" class="hover:text-primary">About Us</a></li>
+        <li><a href="{{ url_for('contact') }}" class="hover:text-primary">Contact</a></li>
+        <li><a href="{{ url_for('faq') }}" class="hover:text-primary">FAQs</a></li>
+      </ul>
+      <div class="mb-4">
+        <p><strong>Contact Info:</strong></p>
+        <p>Name: Business Support Team</p>
+        <p>Email: sibiyanduduzo@gmail.com</p>
+        <p>Phone: +27 71 810 2488</p>
+      </div>
+      <div class="flex justify-center space-x-6">
+        <a href="#" class="hover:text-primary"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="#" class="hover:text-primary"><i class="fab fa-twitter fa-lg"></i></a>
+        <a href="#" class="hover:text-primary"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a href="#" class="hover:text-primary"><i class="fab fa-instagram fa-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

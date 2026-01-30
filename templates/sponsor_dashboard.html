@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsor Dashboard</title>
+
+  <!-- BOOTSTRAP + ICONS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f4f5fa;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      color: white;
+      padding: 20px 40px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeDown 0.6s ease-in-out;
+    }
+
+    @keyframes fadeDown {
+        from { opacity: 0; transform: translateY(-25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-title {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+    }
+    .profile-header img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 3px solid white;
+      margin-right: 10px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      min-height: 100vh;
+      background: white;
+      padding: 25px;
+      border-right: 2px solid #eee;
+      box-shadow: 3px 0 15px rgba(0,0,0,0.05);
+      animation: fadeLeft 0.6s ease;
+    }
+    @keyframes fadeLeft {
+        from { opacity:0; transform:translateX(-30px); }
+        to { opacity:1; transform:translateX(0); }
+    }
+
+    .sidebar a {
+      padding: 12px 10px;
+      display: block;
+      margin: 8px 0;
+      border-radius: 10px;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      color: white;
+      transform: translateX(6px);
+    }
+
+    /* FILTER BUTTONS */
+    .filter-btn {
+      border: none;
+      transition: 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      animation: fadeIn 0.7s ease;
+      background: white;
+      border-radius: 50%;
+      padding: 18px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .filter-btn:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 18px rgba(123, 47, 247, 0.5);
+    }
+
+    .filter-btn.active {
+      border: 3px solid #7b2ff7;
+      transform: scale(1.25);
+      box-shadow: 0 0 25px rgba(241, 7, 163, 0.5);
+    }
+
+    /* CARDS */
+    .card {
+      border-radius: 16px !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      border: none;
+      animation: fadeIn 0.7s ease;
+    }
+
+    /* APPLICATION LIST ITEM */
+    .app-item {
+      transition: 0.25s ease;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #eee;
+    }
+    .app-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 18px rgba(123,47,247,0.25);
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      padding: 18px;
+      color: white;
+      text-align: center;
+      margin-top: 30px;
+      border-radius: 25px 25px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-title">
+    <i class="bi bi-lightning-charge-fill"></i> Sponsor Dashboard
+  </div>
+
+  <div class="profile-header">
+    <img src="{{ sponsor.profile_image or url_for('static', filename='img/default_profile.png') }}">
+    <div>
+      <strong>{{ sponsor.name }}</strong><br>
+      <small>{{ sponsor.email }}</small>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-3 sidebar">
+      <a href="{{ url_for('home') }}"><i class="bi bi-house"></i> Home</a>
+      <a href="{{ url_for('manage_funding') }}"><i class="bi bi-kanban"></i> Manage Funding</a>
+      <a href="{{ url_for('funding') }}"><i class="bi bi-plus-circle"></i> Submit Funding</a>
+      <a href="{{ url_for('funding_opportunities') }}"><i class="bi bi-lightbulb"></i> Opportunities</a>
+      <hr>
+      <a href="{{ url_for('update_profile') }}"><i class="bi bi-person"></i> Update Profile</a>
+      <a href="{{ url_for('delete_account') }}" class="text-danger"><i class="bi bi-trash"></i> Delete Account</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-9 p-4">
+
+      <!-- SEARCH -->
+      <div class="card p-4 mb-4">
+        <h4 class="mb-3"><i class="bi bi-search"></i> Search Applications</h4>
+        <input id="searchInput" class="form-control" placeholder="Search by name, email, business...">
+      </div>
+
+      <!-- FILTER BUTTONS -->
+      <div class="d-flex justify-content-center gap-4 my-4">
+
+        <!-- All -->
+        <button class="filter-btn active" data-status="all">
+          <i class="bi bi-list-task fs-4"></i>
+          <span class="badge bg-gradient position-absolute top-0 start-100 translate-middle"
+            style="background: #7b2ff7;">{{ applications|length }}</span>
+        </button>
+
+        <!-- Pending -->
+        <button class="filter-btn" data-status="Pending">
+          <i class="bi bi-hourglass-split fs-4"></i>
+          <span class="badge bg-dark text-white position-absolute top-0 start-100 translate-middle">
+            {{ applications|selectattr('status','equalto','Pending')|list|length }}
+          </span>
+        </button>
+
+        <!-- Approved -->
+        <button class="filter-btn" data-status="Approved">
+          <i class="bi bi-check-circle fs-4"></i>
+          <span class="badge bg-dark text-white position-absolute top-0 start-100 translate-middle">
+            {{ applications|selectattr('status','equalto','Approved')|list|length }}
+          </span>
+        </button>
+
+        <!-- Rejected -->
+        <button class="filter-btn" data-status="Rejected">
+          <i class="bi bi-x-circle fs-4 text-danger"></i>
+          <span class="badge bg-dark text-white position-absolute top-0 start-100 translate-middle">
+            {{ applications|selectattr('status','equalto','Rejected')|list|length }}
+          </span>
+        </button>
+
+      </div>
+
+      <!-- PIE + BAR CHARTS -->
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card p-3">
+            <h5 class="text-center">Application Status Overview</h5>
+            <canvas id="statusChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+          <div class="card p-3">
+            <h5 class="text-center">Monthly Applications</h5>
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPLICATION LIST -->
+      <div class="card p-4">
+        <h4>Applications</h4>
+        <ul id="applicationList" class="list-group mt-3">
+          {% for application in applications %}
+          <li class="list-group-item app-item" data-status="{{ application.status }}">
+            <div class="d-flex justify-content-between">
+              <div>
+                <strong>{{ application.full_name }}</strong>
+                <br>{{ application.email_address }} • {{ application.phone_number }}
+                <p><strong>Business:</strong> {{ application.business_name }}</p>
+                <p><em>{{ application.business_description }}</em></p>
+
+                <p>Status:
+                  {% if application.status == 'Approved' %}
+                    <span class="badge bg-success">Approved</span>
+                  {% elif application.status == 'Rejected' %}
+                    <span class="badge bg-danger">Rejected</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Pending</span>
+                  {% endif %}
+                </p>
+              </div>
+
+              <div class="text-end">
+                <a href="{{ url_for('view_application', application_id=application.id) }}" 
+                   class="btn btn-info btn-sm mb-1">
+                  <i class="bi bi-eye"></i> View
+                </a>
+
+                <a href="{{ url_for('approve_application', application_id=application.id) }}" 
+                   class="btn btn-success btn-sm mb-1">
+                  <i class="bi bi-check-circle"></i> Approve
+                </a>
+
+                <a href="{{ url_for('reject_application', application_id=application.id) }}" 
+                   class="btn btn-danger btn-sm">
+                  <i class="bi bi-x-circle"></i> Reject
+                </a>
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- FOOTER -->
+      <footer>
+        © 2025 Micro-Business Funding Platform • All Rights Reserved
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<!-- JS + FILTERS + SEARCH -->
+<script>
+document.getElementById("searchInput").addEventListener("input", function () {
+  let filter = this.value.toLowerCase();
+  document.querySelectorAll(".app-item").forEach(item => {
+    item.style.display = item.innerText.toLowerCase().includes(filter) ? "" : "none";
+  });
+});
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    let status = btn.getAttribute("data-status");
+
+    document.querySelectorAll(".app-item").forEach(item => {
+      if (status === "all" || item.getAttribute("data-status") === status) {
+        item.style.display = "";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  });
+});
+
+new Chart(document.getElementById('statusChart'), {
+  type: 'pie',
+  data: {
+    labels: ['Approved', 'Pending', 'Rejected'],
+    datasets: [{ data: [{{ approved_count }}, {{ pending_count }}, {{ rejected_count }}] }]
+  }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: {{ months | safe }},
+    datasets: [{ data: {{ monthly_data | safe }} }]
+  }
+});
+</script>
+
+</body>
+</html>

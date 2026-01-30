@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Funding Opportunity</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #27ae60;
+        }
+
+        .form-group, .mb-3 {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: #27ae60;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #219150;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #27ae60;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Funding Opportunity</h2>
+
+    <a href="{{ url_for('manage_funding') }}" class="back-link">⬅ Back to Manage Fundings</a>
+
+    <form action="{{ url_for('edit_funding', funding_id=funding.id) }}" method="POST" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label for="funding_name">Funding Name</label>
+            <input type="text" id="funding_name" name="funding_name" value="{{ funding.funding_name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="funding_type">Funding Type</label>
+            <select id="funding_type" name="funding_type" required>
+                <option value="Loan" {% if funding.funding_type == 'Loan' %}selected{% endif %}>Loan</option>
+                <option value="Grant" {% if funding.funding_type == 'Grant' %}selected{% endif %}>Grant</option>
+                <option value="Investment" {% if funding.funding_type == 'Investment' %}selected{% endif %}>Investment</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" value="{{ funding.amount }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="Agriculture" {% if funding.category == 'Agriculture' %}selected{% endif %}>Agriculture</option>
+                <option value="Technology" {% if funding.category == 'Technology' %}selected{% endif %}>Technology</option>
+                <option value="Education" {% if funding.category == 'Education' %}selected{% endif %}>Education</option>
+                <option value="Healthcare" {% if funding.category == 'Healthcare' %}selected{% endif %}>Healthcare</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="region">Region</label>
+            <select id="region" name="region" required>
+                <option value="Gauteng" {% if funding.region == 'Gauteng' %}selected{% endif %}>Gauteng</option>
+                <option value="Western Cape" {% if funding.region == 'Western Cape' %}selected{% endif %}>Western Cape</option>
+                <option value="KwaZulu-Natal" {% if funding.region == 'KwaZulu-Natal' %}selected{% endif %}>KwaZulu-Natal</option>
+                <option value="Eastern Cape" {% if funding.region == 'Eastern Cape' %}selected{% endif %}>Eastern Cape</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                <option value="Open" {% if funding.status == 'Open' %}selected{% endif %}>Open</option>
+                <option value="Closed" {% if funding.status == 'Closed' %}selected{% endif %}>Closed</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="funding_description">Description</label>
+            <textarea id="funding_description" name="funding_description" required>{{ funding.funding_description }}</textarea>
+        </div>
+
+        <!-- Extra Details -->
+        <div class="mb-3">
+            <label class="form-label">Company Description</label>
+            <input type="text" name="company_description" class="form-control" value="{{ funding.company_description }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Eligibility</label>
+            <input type="text" name="eligibility" class="form-control" value="{{ funding.eligibility }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Documents Needed</label>
+            <input type="text" name="documents_needed" class="form-control" value="{{ funding.documents_needed }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Disbursement</label>
+            <input type="text" name="disbursement" class="form-control" value="{{ funding.disbursement }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Reporting Obligations</label>
+            <input type="text" name="reporting" class="form-control" value="{{ funding.reporting }}">
+        </div>
+
+        <div class="form-group">
+            <label for="date_posted">Date Posted</label>
+            <input type="date" id="date_posted" name="date_posted" value="{{ funding.date_posted.strftime('%Y-%m-%d') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="closing_date">Closing Date</label>
+            <input type="date" id="closing_date" name="closing_date" value="{{ funding.closing_date.strftime('%Y-%m-%d') }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="attachment">Attachment</label>
+            <input type="file" id="attachment" name="attachment">
+        </div>
+
+        <button type="submit" class="btn">Update Funding</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+/* Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header Section */
+header {
+    background: #2c3e50;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f39c12;
+}
+
+/* Auth Buttons */
+.auth-buttons .btn {
+    text-decoration: none;
+    color: #fff;
+    background: #f39c12;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.auth-buttons .btn:hover {
+    background: #e67e22;
+}
+
+/* Hero Section */
+#hero {
+    background: url('hero-bg.jpg') no-repeat center center/cover;
+    text-align: center;
+    color: #fff;
+    padding: 120px 20px;
+    margin-top: 70px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.hero-buttons .btn {
+    background: #f39c12;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.hero-buttons .btn-secondary {
+    background: #3498db;
+}
+
+.hero-buttons .btn:hover {
+    background: #e67e22;
+}
+
+/* User Selection Section */
+#user-selection {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px;
+    text-align: center;
+}
+
+.selection-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.card {
+    width: 45%;
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card h2 {
+    margin-bottom: 15px;
+}
+
+.card .btn {
+    background: #3498db;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.card .btn-secondary {
+    background: #e67e22;
+}
+
+.card .btn:hover {
+    background: #2980b9;
+}
+
+/* Funding Opportunities */
+#funding {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#funding h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.funding-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.funding-item {
+    background: #fff;
+    padding: 20px;
+    margin: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 30%;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.funding-item:hover {
+    transform: scale(1.05);
+}
+
+.funding-item h3 {
+    font-size: 20px;
+}
+
+.funding-item .btn {
+    background: #e67e22;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.funding-item .btn:hover {
+    background: #f39c12;
+}
+
+/* Testimonials Section */
+#testimonials {
+    background: #ecf0f1;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#testimonials .card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#testimonials p {
+    font-style: italic;
+    font-size: 18px;
+}
+
+/* How It Works */
+#how-it-works {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#how-it-works ol {
+    list-style: decimal;
+    padding-left: 40px;
+}
+
+/* Footer */
+footer {
+    background: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+footer ul li {
+    margin: 0 15px;
+}
+
+footer ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+}
+
+footer ul li a:hover {
+    color: #f39c12;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .selection-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .funding-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .funding-item {
+        width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin-bottom: 10px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons .btn {
+        width: 80%;
+        margin: 5px 0;
+    }
+
+    .selection-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .funding-item {
+        width: 100%;
+    }
+}
+.filter-btn {
+    transition: 0.25s ease-in-out;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.filter-btn.active {
+    transform: scale(1.18);
+    box-shadow: 0 0 18px rgba(0, 128, 255, 0.5);
+    border: 2px solid #007bff;
+}
+

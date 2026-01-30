@@ -1,0 +1,47 @@
+<ul class="list-group">
+    {% for application in applications %}
+        <li class="list-group-item app-item" data-status="{{ application.status }}">
+            <div class="d-flex justify-content-between align-items-start">
+
+                <div>
+                    <p><strong>{{ application.full_name }}</strong>
+                        ({{ application.email_address }} | {{ application.phone_number }})
+                    </p>
+
+                    <p>Business: <strong>{{ application.business_name }}</strong></p>
+                    <p><em>{{ application.business_description }}</em></p>
+                    <p><strong>Funding:</strong> {{ application.funding.funding_name }}</p>
+                    <p><strong>Motivation:</strong> {{ application.motivation }}</p>
+
+                    <p>Status:
+                        {% if application.status == 'Approved' %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif application.status == 'Rejected' %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pending</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="text-end">
+                    <a href="{{ url_for('view_application', application_id=application.id) }}" 
+                       class="btn btn-info btn-sm mb-1">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+
+                    <a href="{{ url_for('approve_application', application_id=application.id) }}" 
+                       class="btn btn-success btn-sm mb-1">
+                        <i class="bi bi-check-circle"></i> Approve
+                    </a>
+
+                    <a href="{{ url_for('reject_application', application_id=application.id) }}" 
+                       class="btn btn-danger btn-sm">
+                        <i class="bi bi-x-circle"></i> Reject
+                    </a>
+                </div>
+
+            </div>
+        </li>
+    {% endfor %}
+</ul>

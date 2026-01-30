@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Funding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #27ae60;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background-color: #3498db;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Manage Funding Opportunities</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Region</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date Posted</th>
+                <th>Closing Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for funding in fundings %}
+            <tr>
+                <td>{{ funding.funding_name }}</td>
+                <td>{{ funding.funding_type }}</td>
+                <td>{{ funding.region }}</td>
+                <td>{{ funding.status }}</td>
+                <td>R{{ funding.amount }}</td>
+                <td>{{ funding.category }}</td>
+                <td>{{ funding.date_posted.strftime('%Y-%m-%d') }}</td>
+                <td>{{ funding.closing_date.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <a href="{{ url_for('edit_funding', funding_id=funding.id) }}" class="btn edit-btn">Edit</a>
+                    <form action="{{ url_for('delete_funding', funding_id=funding.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn delete-btn" onclick="return confirm('Are you sure you want to delete this funding?');">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

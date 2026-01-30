@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for {{ funding.funding_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 500px;
+      max-width: 95%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #34495e;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #27ae60;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: #27ae60;
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #219150;
+    }
+
+    .btn-secondary {
+      background-color: #bdc3c7;
+      color: #2c3e50;
+      border: none;
+    }
+
+    .btn-secondary:hover {
+      background-color: #95a5a6;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Apply for {{ funding.funding_name }}</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <div>
+        <label>Full Name</label>
+        <input type="text" name="full_name" required>
+      </div>
+
+      <div>
+        <label>Phone Number</label>
+        <input type="text" name="phone_number" required>
+      </div>
+
+      <div>
+        <label>Email Address</label>
+        <input type="email" name="email_address" required>
+      </div>
+
+      <div>
+        <label>Business Name</label>
+        <input type="text" name="business_name" required>
+      </div>
+
+      <div>
+        <label>Business Description</label>
+        <textarea name="business_description" required></textarea>
+      </div>
+
+      <div>
+        <label>Motivation</label>
+        <textarea name="motivation" required></textarea>
+      </div>
+
+      <div>
+        <label>Upload Documents</label>
+        <input type="file" name="document" required>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+        <a href="{{ url_for('funding_details', funding_id=funding.id) }}" class="btn btn-secondary">Back</a>
+      </div>
+    </form>
+  </div>
+</body> 
+</html>

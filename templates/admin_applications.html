@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    {% if funding %}
+        <h2>Applications for <span class="text-primary">{{ funding.funding_name }}</span></h2>
+    {% else %}
+        <h2>All Applications</h2>
+    {% endif %}
+    <hr>
+
+    {% if applications %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Applicant Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Business Name</th>
+                    <th>Business Description</th>
+                    <th>Motivation</th>
+                    <th>Funding</th>
+                    <th>Document</th>
+                    <th>Date Applied</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.full_name }}</td>
+                    <td>{{ app.email_address }}</td>
+                    <td>{{ app.phone_number }}</td>
+                    <td>{{ app.business_name }}</td>
+                    <td>{{ app.business_description }}</td>
+                    <td>{{ app.motivation }}</td>
+                    <td>{{ app.funding.funding_name }}</td>
+                    <td>
+                        <a href="{{ url_for('static', filename=app.document_path) }}" target="_blank" class="btn btn-sm btn-info">View</a>
+                    </td>
+                    <td>{{ app.date_applied.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="alert alert-warning">No applications submitted yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('funding_opportunities') }}" class="btn btn-secondary mt-3">⬅ Back to Funding Opportunities</a>
+</div>
+</body>
+</html>

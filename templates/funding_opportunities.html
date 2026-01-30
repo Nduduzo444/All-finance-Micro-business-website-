@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funding Opportunities</title>
+
+    <!-- Google Fonts + Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            background: linear-gradient(90deg, #27ae60, #1e8449);
+            color: white;
+            padding: 18px 0;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c3e50;
+            padding: 12px 0;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 17px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #27ae60;
+        }
+
+        /* Page Title */
+        h2 {
+            text-align: center;
+            margin-top: 25px;
+            color: #2c3e50;
+            font-size: 26px;
+        }
+
+        /* Search + Filter Section */
+        .filter-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-section input, 
+        .filter-section select {
+            padding: 12px;
+            width: 260px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s ease-in-out;
+        }
+
+        .filter-section input:focus,
+        .filter-section select:focus {
+            border-color: #27ae60;
+            box-shadow: 0px 0px 8px rgba(39,174,96,0.3);
+        }
+
+        /* Funding Cards Grid */
+        .funding-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto 50px auto;
+        }
+
+        /* Funding Card */
+        .funding-card {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .funding-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .funding-card h3 {
+            color: #27ae60;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .funding-card p {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .funding-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0px 3px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Apply Button */
+        .apply-btn {
+            display: inline-block;
+            background: #27ae60;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            background: #1d7d46;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #27ae60;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>Funding Opportunities</header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/funding_opportunities">Funding</a></li>
+            <li><a href="/sponsors">Sponsors</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Title -->
+    <h2>Available Funding Opportunities</h2>
+
+    <!-- Filters Section -->
+    <div class="filter-section">
+        <input type="text" placeholder="Search by name...">
+        <select>
+            <option value="">Filter by Type</option>
+            <option value="grant">Grant</option>
+            <option value="loan">Loan</option>
+            <option value="investment">Investment</option>
+        </select>
+        <select>
+            <option value="">Filter by Status</option>
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+            <option value="upcoming">Upcoming</option>
+        </select>
+    </div>
+
+    <!-- Funding Cards -->
+    <div class="funding-list">
+        {% for funding in fundings %}
+            <div class="funding-card">
+                <h3><i class="fa-solid fa-hand-holding-dollar"></i> {{ funding.funding_name }}</h3>
+
+                {% if funding.funding_picture %}
+                    <img class="funding-img"
+                         src="{{ url_for('static', filename='uploads/' ~ funding.funding_picture) }}"
+                         alt="{{ funding.funding_name }}">
+                {% endif %}
+
+                <p><strong>Description:</strong> {{ funding.funding_description }}</p>
+                <p><strong>Type:</strong> {{ funding.funding_type }}</p>
+                <p><strong>Status:</strong> {{ funding.funding_status }}</p>
+                <p><strong>Amount:</strong> {{ funding.amount if funding.amount else 'N/A' }}</p>
+                <p><strong>Posted:</strong> {{ funding.date_posted.strftime('%Y-%m-%d') }}</p>
+
+                {% if funding.closing_date %}
+                    <p><strong>Closing:</strong> {{ funding.closing_date.strftime('%Y-%m-%d') }}</p>
+                {% endif %}
+
+                {% if funding.URL %}
+                    <p><a href="{{ funding.URL }}" target="_blank">Visit website</a></p>
+                {% endif %}
+
+                <a href="{{ url_for('funding_details', funding_id=funding.id) }}" class="apply-btn">
+                    Apply Now
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Micro-Business Funding Platform | 
+        <a href="/terms">Terms & Conditions</a></p>
+    </footer>
+
+</body>
+</html>

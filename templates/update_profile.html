@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Profile</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background: #e9eef4;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            animation: fadeDown 0.7s ease;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h2 {
+            font-weight: 600;
+            color: #1d3557;
+        }
+
+        .header a {
+            color: #1d3557;
+            font-size: 30px;
+        }
+
+        /* Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: fadeUp 0.7s ease;
+            margin-top: 40px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-pic-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #1d3557;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            color: #1d3557;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2 class="m-0"><i class="bi bi-person-lines-fill"></i> Update Profile</h2>
+    <a href="{{ url_for('sponsor_dashboard') }}"><i class="bi bi-house-door-fill"></i></a>
+</div>
+
+<div class="container">
+    <div class="glass-card">
+
+        <!-- Profile Image -->
+        <div class="text-center mb-3">
+            <img class="profile-pic-preview" 
+                 src="{{ sponsor.profile_image or url_for('static', filename='img/default_profile.png') }}">
+            <p class="mt-1"><strong>{{ sponsor.name }}</strong></p>
+        </div>
+
+        <!-- Validation -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('update_profile') }}" method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label"><i class="bi bi-person"></i> Full Name</label>
+                <input type="text" name="name" class="form-control" value="{{ sponsor.name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"><i class="bi bi-envelope"></i> Email</label>
+                <input type="email" name="email" class="form-control" value="{{ sponsor.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"><i class="bi bi-building"></i> Company Name</label>
+                <input type="text" name="company_name" class="form-control" value="{{ sponsor.company }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label"><i class="bi bi-card-text"></i> Company Description</label>
+                <textarea name="company_description" class="form-control" rows="3" required>{{ sponsor.company_description }}</textarea>
+            </div>
+
+            <!-- Profile Picture Upload -->
+            <div class="mb-3">
+                <label class="form-label"><i class="bi bi-image"></i> Update Profile Picture</label>
+                <input type="file" name="profile_image" class="form-control">
+            </div>
+
+            <!-- Optional Password -->
+            <div class="mb-3">
+                <label class="form-label"><i class="bi bi-lock"></i> New Password (Optional)</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter new password">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> Save Changes
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<footer>
+    © 2025 Micro-Business Funding Platform — All Rights Reserved
+</footer>
+
+</body>
+</html>
